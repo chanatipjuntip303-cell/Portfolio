@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chanatip Juntip | Data Engineer, Business Analyst &amp; QA Portfolio</title>
+  <meta name="description" content="Portfolio of Chanatip Juntip — MMIT Undergraduate at Chiang Mai University (GPAX 3.70) specializing in SQL, Python, ETL Data Pipelines, Business Analysis, and Software QA Testing." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --bg-elevated: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
+      --primary-soft: #ccfbf1;
+      --primary-soft-text: #115e59;
+      --accent: #0284c7;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.07), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-elevated: #111827;
+      --bg-subtle: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #1e293b;
+      --primary: #2dd4bf;
+      --primary-hover: #5eead4;
+      --primary-soft: rgba(45, 212, 191, 0.14);
+      --primary-soft-text: #5eead4;
+      --accent: #38bdf8;
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: color-mix(in srgb, var(--bg) 85%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .theme-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--primary);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 56px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--primary-soft);
+      color: var(--primary-soft-text);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .status-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.35rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .hero-role {
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 18px;
+    }
+
+    .hero-summary {
+      max-width: 720px;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 24px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 32px;
+    }
+
+    .hero-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .btn-primary {
+      color: #042f2e;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border-color: var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    /* Sections */
+    section {
+      padding: 48px 0;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--text);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    [data-theme="dark"] .filter-btn.active {
+      color: #042f2e;
+    }
+
+    /* Project Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: color-mix(in srgb, var(--primary) 55%, var(--border));
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary-soft-text);
+    }
+
+    .card-year {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .card ul {
+      padding-left: 18px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    .card li {
+      margin-bottom: 8px;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      background: var(--bg-subtle);
+      color: var(--text);
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    /* Skills Matrix */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .skill-box {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .skill-box h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--primary);
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-pill {
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      color: var(--text);
+    }
+
+    /* Education & Certifications */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 22px;
+    }
+
+    .edu-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .edu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .edu-header h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .gpax-badge {
+      display: inline-block;
+      margin-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary-soft-text);
+    }
+
+    .cert-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cert-list li {
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cert-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .cert-name {
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+
+    .cert-issuer {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 40px;
+      border-top: 1px solid var(--border);
+      padding: 40px 0 56px;
+      background: var(--bg-elevated);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-contact {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    .footer-contact a:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding: 48px 0 36px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span>Chanatip Juntip</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme-btn" id="themeToggle" aria-label="Toggle color theme">
+        <span id="themeIcon">🌙</span>
+        <span id="themeLabel">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="status-pill">
+        <span class="status-pulse"></span>
+        <span>Open to Internship Opportunities</span>
+      </div>
+      <h1>Chanatip Juntip</h1>
+      <p class="hero-role">Aspiring Data Engineer, Business Analyst &amp; QA Tester | SQL, Python &amp; AI Workflows</p>
+      <p class="hero-summary">
+        Modern Management and Information Technology (MMIT) undergraduate at Chiang Mai University (GPAX 3.70) with hands-on experience building end-to-end ETL data pipelines, AI-powered mobile applications, and ERP system simulations. Skilled in turning business requirements into clean data models and reliable, tested software.
+      </p>
+      <div class="hero-meta">
+        <span>📍 Chiang Mai, Thailand</span>
+        <span>📞 082-699-4230</span>
+        <span>✉️ chanatipjuntip303@gmail.com</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">Explore Projects</a>
+        <a href="https://github.com/chanatipjuntip303-cell" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          GitHub Profile ↗
+        </a>
+        <button class="btn btn-secondary" id="copyEmailBtn" type="button">
+          Copy Email
+        </button>
+      </div>
+    </section>
+
+    <!-- Projects & Competitions -->
+    <section id="projects">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Featured Projects &amp; Hackathon</h2>
+          <p class="section-subtitle">Filter by target internship track to highlight relevant work</p>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter projects by role">
+          <button class="filter-btn active" data-filter="all">All (4)</button>
+          <button class="filter-btn" data-filter="data">Data Engineer</button>
+          <button class="filter-btn" data-filter="ba">Business Analyst</button>
+          <button class="filter-btn" data-filter="qa">QA Tester</button>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <article class="card" data-roles="data ba">
+          <div>
+            <div class="card-top">
+              <span class="badge">Data Engineering</span>
+              <span class="card-year">Personal Project</span>
+            </div>
+            <h3>End-to-End SQL &amp; Python Data Engineering Pipeline</h3>
+            <ul>
+              <li>Engineered an automated ETL data pipeline using Python, SQL, Cloud DuckDB, and Bash scripting to ingest, clean, and transform real-world job market datasets into a structured data lakehouse architecture.</li>
+              <li>Version-controlled pipeline scripts with Git and executed analytical SQL queries to extract actionable labor-market and skill-demand insights.</li>
+            </ul>
+          </div>
+          <div class="tech-tags">
+            <span class="tag">Python</span>
+            <span class="tag">SQL</span>
+            <span class="tag">Cloud DuckDB</span>
+            <span class="tag">Bash</span>
+            <span class="tag">ETL</span>
+            <span class="tag">Git</span>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="card" data-roles="qa data">
+          <div>
+            <div class="card-top">
+              <span class="badge">AI App • Google Play</span>
+              <span class="card-year">Personal Project</span>
+            </div>
+            <h3>RateMyMeal – AI-Powered Calorie Tracking Mobile App</h3>
+            <ul>
+              <li>Developed and published a zero-cost, ad-free mobile nutrition application on Google Play Store to automate calorie estimation directly from food images.</li>
+              <li>Built an AI image-analysis and meal-logging workflow using AI-assisted IDEs and Git, executing functional and edge-case testing across diverse meal inputs to ensure reliable tracking.</li>
+            </ul>
+          </div>
+          <div class="tech-tags">
+            <span class="tag">AI Workflows</span>
+            <span class="tag">Google Play Console</span>
+            <span class="tag">QA Edge-Case Testing</span>
+            <span class="tag">Git</span>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="card" data-roles="ba qa data">
+          <div>
+            <div class="card-top">
+              <span class="badge">ERP &amp; Systems</span>
+              <span class="card-year">Coursework Project</span>
+            </div>
+            <h3>ERP Sales &amp; Inventory Simulation System</h3>
+            <ul>
+              <li>Designed and developed a web-based ERP simulation system using PHP and SQL to streamline sales order processing, inventory tracking, and invoicing workflows.</li>
+              <li>Translated business process requirements into relational database schemas and executed system test cases to verify data accuracy across transaction states.</li>
+            </ul>
+          </div>
+          <div class="tech-tags">
+            <span class="tag">PHP</span>
+            <span class="tag">SQL</span>
+            <span class="tag">Database Schema</span>
+            <span class="tag">Requirements Analysis</span>
+            <span class="tag">Test Cases</span>
+          </div>
+        </article>
+
+        <!-- Hackathon -->
+        <article class="card" data-roles="qa ba">
+          <div>
+            <div class="card-top">
+              <span class="badge">Hackathon • QA Lead</span>
+              <span class="card-year">2026</span>
+            </div>
+            <h3>CMU Zero-Waste Hackathon 2026 – Food-Rescue App</h3>
+            <ul>
+              <li>Co-developed a community food-rescue marketplace app connecting vendors with budget-conscious buyers to sell same-day surplus meals and reduce tourism food waste.</li>
+              <li>Led Quality Assurance (QA) across end-to-end user flows (vendor listing to buyer checkout) while supporting rapid prototyping and pitching.</li>
+            </ul>
+          </div>
+          <div class="tech-tags">
+            <span class="tag">End-to-End QA</span>
+            <span class="tag">User-Flow Testing</span>
+            <span class="tag">Product Ideation</span>
+            <span class="tag">Agile Teamwork</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Technical & Domain Skills -->
+    <section id="skills">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Areas of Expertise</h2>
+          <p class="section-subtitle">Core technical stack, analytical methods, and engineering workflows</p>
+        </div>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-box">
+          <h3>Data Engineering &amp; Analytics</h3>
+          <div class="skill-list">
+            <span class="skill-pill">SQL</span>
+            <span class="skill-pill">Python</span>
+            <span class="skill-pill">Pandas</span>
+            <span class="skill-pill">NumPy</span>
+            <span class="skill-pill">Cloud DuckDB</span>
+            <span class="skill-pill">ETL &amp; Data Pipelines</span>
+            <span class="skill-pill">Data Lakehouse</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h3>Development &amp; AI Automation</h3>
+          <div class="skill-list">
+            <span class="skill-pill">Bash / Shell Scripting</span>
+            <span class="skill-pill">PHP</span>
+            <span class="skill-pill">Git &amp; GitHub</span>
+            <span class="skill-pill">AI Workflows</span>
+            <span class="skill-pill">Prompt Engineering</span>
+            <span class="skill-pill">AI-Assisted IDEs</span>
+          </div>
+        </div>
+
+        <div class="skill-box">
+          <h3>Business Analysis, QA &amp; Soft Skills</h3>
+          <div class="skill-list">
+            <span class="skill-pill">ERP Systems</span>
+            <span class="skill-pill">Requirements Analysis</span>
+            <span class="skill-pill">Software Testing (QA)</span>
+            <span class="skill-pill">Test Case Design</span>
+            <span class="skill-pill">Problem-Solving</span>
+            <span class="skill-pill">Research &amp; Analysis</span>
+            <span class="skill-pill">Adaptability</span>
+            <span class="skill-pill">Time Management</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Certifications -->
+    <section id="education">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Education &amp; Certifications</h2>
+          <p class="section-subtitle">Academic background and verified technical credentials</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="edu-item">
+          <div class="edu-header">
+            <h3>Chiang Mai University (CMU)</h3>
+            <span class="card-year">2024 – Present</span>
+          </div>
+          <p style="font-weight: 600; margin-bottom: 4px;">B.S. in Modern Management and Information Technology (MMIT)</p>
+          <p style="color: var(--text-muted); font-size: 0.92rem;">College of Arts, Media and Technology (CAMT)</p>
+          <span class="gpax-badge">GPAX: 3.70</span>
+        </div>
+
+        <div class="edu-item">
+          <h3 style="margin-bottom: 14px;">Courses &amp; Certifications</h3>
+          <ul class="cert-list">
+            <li>
+              <span class="cert-name">AI Fluency: Framework &amp; Foundations</span>
+              <span class="cert-issuer">Issued by Anthropic</span>
+            </li>
+            <li>
+              <span class="cert-name">Python Programming</span>
+              <span class="cert-issuer">Issued by Kaggle</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container footer-inner">
+      <div>
+        <strong style="font-size: 1.05rem;">Chanatip Juntip</strong>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 4px;">
+          Available for Data Engineer, Business Analyst, or QA Tester Internships.
+        </p>
+      </div>
+      <div class="footer-contact">
+        <a href="mailto:chanatipjuntip303@gmail.com">chanatipjuntip303@gmail.com</a>
+        <span>•</span>
+        <a href="tel:0826994230">082-699-4230</a>
+        <span>•</span>
+        <a href="https://github.com/chanatipjuntip303-cell" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Email copied to clipboard!</div>
+
+  <script>
+    // Theme toggle with localStorage persistence
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeLabel = document.getElementById('themeLabel');
+    const rootEl = document.documentElement;
+
+    function applyTheme(theme) {
+      rootEl.setAttribute('data-theme', theme);
+      if (theme === 'dark') {
+        themeIcon.textContent = '☀️';
+        themeLabel.textContent = 'Light';
+      } else {
+        themeIcon.textContent = '🌙';
+        themeLabel.textContent = 'Dark';
+      }
+      localStorage.setItem('portfolio-theme', theme);
+    }
+
+    const savedTheme = localStorage.getItem('portfolio-theme') || 'light';
+    applyTheme(savedTheme);
+
+    themeToggle.addEventListener('click', () => {
+      const next = rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    });
+
+    // Role filter for projects
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectCards = document.querySelectorAll('.projects-grid .card');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const selected = btn.getAttribute('data-filter');
+        projectCards.forEach((card) => {
+          const roles = card.getAttribute('data-roles').split(' ');
+          if (selected === 'all' || roles.includes(selected)) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Copy email button
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    const toast = document.getElementById('toast');
+
+    copyEmailBtn.addEventListener('click', async () => {
+      const email = 'chanatipjuntip303@gmail.com';
+      try {
+        await navigator.clipboard.writeText(email);
+      } catch (e) {
+        const input = document.createElement('input');
+        input.value = email;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        document.body.removeChild(input);
+      }
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2400);
+    });
+  </script>
+</body>
+</html>
